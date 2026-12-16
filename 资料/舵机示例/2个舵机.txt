@@ -1,0 +1,30 @@
+#include <Servo.h> // 引入 Servo 库
+
+Servo servo1; // 创建舵机1对象
+Servo servo2; // 创建舵机2对象
+
+void setup() {
+  // 将舵机对象连接到对应的引脚
+  servo1.attach(9);  // 舵机1连接到引脚 9
+  servo2.attach(10); // 舵机2连接到引脚 10
+
+  // 初始化舵机角度
+  servo1.write(90);  // 将舵机1移动到 90°
+  servo2.write(90);  // 将舵机2移动到 90°
+}
+
+void loop() {
+  // 让舵机1从 0° 到 180° 来回移动
+  for (int angle = 0; angle <= 180; angle += 10) {
+    servo1.write(angle);   // 设置舵机1角度
+    servo2.write(180 - angle); // 舵机2反向角度
+    delay(500);            // 等待 500ms
+  }
+
+  // 让舵机1从 180° 回到 0°
+  for (int angle = 180; angle >= 0; angle -= 10) {
+    servo1.write(angle);   // 设置舵机1角度
+    servo2.write(180 - angle); // 舵机2反向角度
+    delay(500);            // 等待 500ms
+  }
+}
