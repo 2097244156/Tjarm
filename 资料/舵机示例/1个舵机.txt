@@ -1,0 +1,22 @@
+#include <Servo.h> // 引入 Servo 库
+
+Servo myServo;     // 创建一个舵机对象
+int servoPin = 6;  // 舵机连接到 6 号引脚
+
+void setup() {
+  myServo.attach(servoPin); // 将舵机绑定到 6 号引脚
+}
+
+void loop() {
+  // 将舵机旋转到 0°
+  myServo.write(0);
+  delay(1000); // 等待 1 秒
+  
+  // 将舵机旋转到 90°
+  myServo.write(90);
+  delay(1000); // 等待 1 秒
+  
+  // 将舵机旋转到 180°
+  myServo.write(180);
+  delay(1000); // 等待 1 秒
+}
